@@ -1,0 +1,13 @@
+{
+  "name": "wattcast",
+  "category": "ML",
+  "architecture": "feature store + model registry + experiment tracker",
+  "interface": "declarative experiment configs (TOML) \u2014 python -m elf run experiments/default.toml",
+  "testing": "golden metric snapshots",
+  "demo_cmd": "python -m elf demo",
+  "test_cmd": "python -m pytest tests -q",
+  "entry_points": [
+    "elf/__main__.py",
+    "experiments/default.toml"
+  ]
+}
