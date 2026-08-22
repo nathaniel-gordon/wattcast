@@ -1,0 +1,19 @@
+# Energy Load Forecaster — declarative experiment configuration
+# Run with:  python -m elf run experiments/default.toml
+
+[experiment]
+name       = "default_24h_directml"
+seed       = 42
+days       = 730          # 2 years of synthetic hourly data
+n_folds    = 6            # rolling-origin back-test folds
+
+[output]
+dir        = "output"
+
+[backtest]
+# Override to compare against a different baseline
+compare_baselines = ["seasonal_naive", "persistence"]
+
+[forecast]
+horizon_h = 24            # hours ahead
+peak_percentile = 92.5    # threshold for peak-load alerts
